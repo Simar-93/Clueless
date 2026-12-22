@@ -1,0 +1,18 @@
+U²-Net small (U2NETP)
+
+Model by Xuebin Qin, Zichen Zhang, Chenyang Huang, Masood Dehghan,
+Osmar R. Zaiane, and Martin Jagersand.
+Source: https://github.com/xuebinqin/U-2-Net
+Paper: https://doi.org/10.1016/j.patcog.2020.107404
+Upstream code and original released checkpoint license: Apache License 2.0.
+Model author confirmation: https://github.com/xuebinqin/U-2-Net/issues/208
+License text: U2NET-LICENSE.txt
+
+Clueless converted the authors' original u2netp.pth checkpoint to ONNX.
+The conversion exports the primary mask only and does not retrain the weights.
+Upstream model code revision: ac7e1c817ecab7c7dff5ce6b1abba61cd213ff29
+Checkpoint source: https://drive.google.com/file/d/1rbSTGKAE-MTxBYHd-51l2hMOQPT_7EPy/view
+Checkpoint SHA-256: e7567cde013fb64813973ce6e1ecc25a80c05c3ca7adbc5a54f3c3d90991b854
+ONNX SHA-256: 43f57b412a7ad38d45e500f2da62977931176ae6750a717f768cde735cf60c53
+Conversion: PyTorch 2.12.1 CPU, weights-only load, ONNX opset 17,
+float32 NCHW input 1×3×320×320.

@@ -1,0 +1,7 @@
+project_id = "clueless"
+
+[auth]
+enable_signup = false
+
+[auth.email]
+enabled = true

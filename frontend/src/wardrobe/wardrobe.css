@@ -1,0 +1,67 @@
+.wardrobe-heading, .wardrobe-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.wardrobe-heading { justify-content: space-between; margin-bottom: 16px; }
+.wardrobe-heading h1, .wardrobe-heading h2 { margin: 0; }
+.secondary, .text-button {
+  min-height: 44px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.secondary { display: inline-flex; align-items: center; border: 1px solid var(--cocoa); padding: 8px 16px; border-radius: 100px; text-decoration: none; }
+.text-button { border: 0; padding: 4px 0; text-decoration: underline; }
+.secondary:hover { background: var(--blush); }
+.recent { margin-block-start: 48px; }
+.workspace h2 { font: 700 1.5rem/1.2 'Quicksand Variable', sans-serif; }
+.closet-category { padding-block: 24px; border-bottom: 1px solid var(--border); }
+.closet-group + .closet-group { margin-top: 24px; }
+.closet-group:empty { display: none; }
+.garment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(144px, 100%), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.garment-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  padding: 12px;
+  background: #fffdfa;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.garment-card:target { outline: 3px solid var(--pink); outline-offset: 3px; }
+.garment-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #eee9df;
+  border-radius: 8px;
+  text-align: center;
+  overflow: hidden;
+}
+.garment-photo img { width: 100%; height: 100%; object-fit: contain; }
+.wardrobe-form {
+  max-width: 560px;
+  padding: 16px;
+  background: #fffdfa;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.wardrobe-form h2 { margin: 0; }
+.wardrobe-form fieldset { display: grid; gap: 16px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.wardrobe-form select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--cocoa); border-radius: 8px; padding: 12px; }
+.subsection-entry { align-items: end; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.photo-tip { font-size: .875rem; font-weight: 400; }
