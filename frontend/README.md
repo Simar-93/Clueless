@@ -11,7 +11,9 @@ npm test
 npm run build
 ```
 
-The dev server provides a React mount for the app-shell task. It needs no Supabase configuration. When implementing Auth and data access, copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Vite exposes these values to the browser. Privileged Supabase credentials belong outside the frontend.
+Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to connect the app shell to your Supabase project. Apply Task 2's migrations and provision an email/password account with a matching profile row. The shell reads `profiles.display_name` for the greeting and Profile screen. Keep privileged Supabase credentials outside the frontend. Without this configuration, the dev server shows the setup screen.
+
+The shell accepts an injectable `Auth` adapter for local browser fixtures. Verify the real sign-in and sign-out flow against a configured Supabase environment. Protected browser paths use client-side routing, so the deployment must serve the Vite entry document on direct route requests.
 
 ## Agent handoff
 
@@ -21,3 +23,11 @@ The dev server provides a React mount for the app-shell task. It needs no Supaba
 - **Images** implements `RemoveBackground` with local processing. Expected failures use the typed result. Test photo decoding and removal with representative local images. The synthetic fixture art only exercises layout and image loading.
 
 See the [architecture](../docs/architecture.md) and [task sequence](../docs/tasks.md) for ownership and acceptance criteria.
+
+## Task 6 integration
+
+Closet and Home receive an account-scoped wardrobe repository. The production adapter uses the same Supabase client as Auth and expects the Task 2 tables and private `garments` bucket. To exercise the flows before the database is available, inject a fixture repository in `App`.
+
+The shared `RemoveBackground` implementation runs before a new upload. If processing is unavailable, the wardrobe saves the original and offers **Retry background removal**. A retry downloads the stored original from private Storage, processes it locally, and attaches the PNG using its immutable object key. The add form retains the same submission ID and processed result when an item write needs to be retried.
+
+See [Local cutout pipeline](src/images/README.md) for model and development setup.

@@ -1,0 +1,60 @@
+.outfit-editor {
+  --editor-blush: #f6d9de;
+  --editor-paper: #faf8f4;
+  --editor-gold: #fce7a0;
+  --editor-ink: #5c2430;
+  --editor-border: #ecc3cb;
+  --editor-focus: #e89db0;
+  --editor-shadow: 0 1px 3px rgba(139, 107, 74, .15);
+  display: grid;
+  grid-template-columns: minmax(0, 960px) minmax(240px, 296px);
+  align-items: start;
+  gap: 24px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 24px 32px;
+  color: var(--editor-ink);
+  font: 400 15px 'Nunito Variable', sans-serif;
+}
+
+.editor-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.outfit-editor h1, .outfit-editor h2 { margin: 0; font: 700 24px 'Quicksand Variable', sans-serif; }
+.outfit-editor h2 { margin-bottom: 12px; }
+.editor-canvas {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 20px;
+  outline: 1px solid var(--editor-border);
+  background: repeating-linear-gradient(90deg, #fbf3f2 0 18px, #fdf8f5 18px 36px);
+  box-shadow: var(--editor-shadow);
+}
+.editor-canvas canvas { cursor: grab; }
+.editor-canvas canvas:active { cursor: grabbing; }
+.editor-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; pointer-events: none; }
+.editor-tools { display: grid; gap: 24px; }
+.editor-tools section { border: 1px solid var(--editor-border); border-radius: 12px; padding: 16px; background: var(--editor-paper); }
+.editor-picker, .editor-layers { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.editor-picker button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: var(--editor-gold); }
+.editor-picker img { width: 36px; height: 36px; object-fit: contain; }
+.editor-layers button { width: 100%; text-align: left; }
+.editor-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; margin: 16px 0 0; min-width: 0; padding: 0; }
+.editor-actions legend { padding: 0 0 8px; font-weight: 700; }
+.outfit-editor button {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  background-color: var(--editor-paper);
+  color: inherit;
+  font: 700 14px 'Nunito Variable', sans-serif;
+  cursor: pointer;
+}
+.outfit-editor button:hover:not(:disabled), .outfit-editor button[aria-pressed="true"] { background-color: var(--editor-blush); box-shadow: var(--editor-shadow); }
+.outfit-editor button:focus-visible { outline: 3px solid var(--editor-focus); outline-offset: 2px; }
+.outfit-editor button:disabled { cursor: default; opacity: .55; }
+.outfit-editor .editor-picker button { background-color: var(--editor-gold); }
+
+@media (max-width: 760px) {
+  .outfit-editor { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+}

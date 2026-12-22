@@ -1,0 +1,10 @@
+.outfit-save { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-block: 12px 16px; }
+.outfit-save label { display: grid; gap: 4px; }
+.outfit-save input { padding: 8px 12px; border: 1px solid #8b6b4a; border-radius: 8px; font: inherit; }
+.outfit-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 320px)); gap: 24px; padding: 0; list-style: none; }
+.outfit-gallery > li { padding: 12px; border: 1px solid #ecc3cb; border-radius: 12px; }
+.outfit-card { display: grid; gap: 8px; }
+.outfit-card h2 { margin: 0; font-size: 1.125rem; }
+.outfit-confirm { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+.outfit-confirm p { margin: 0; }
+.outfit-save button.primary { background: #fce7a0; border-color: #e4c776; border-radius: 999px; }
