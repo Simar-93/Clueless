@@ -13,12 +13,12 @@ npm run build
 
 Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to connect the app shell to your Supabase project. Apply Task 2's migrations and provision an email/password account with a matching profile row. The shell reads `profiles.display_name` for the greeting and Profile screen. Keep privileged Supabase credentials outside the frontend. Without this configuration, the dev server shows the setup screen.
 
-The shell accepts an injectable `Auth` adapter for local browser fixtures. Verify the real sign-in and sign-out flow against a configured Supabase environment. Protected browser paths use client-side routing, so the deployment must serve the Vite entry document on direct route requests.
+The shell accepts an injectable `Auth` adapter for local browser fixtures. Verify sign-in and sign-out against a configured Supabase environment. [Vercel routing](vercel.json) serves the Vite entry document on direct browser route requests.
 
 ## Agent handoff
 
 - **Data** implements the repository interfaces in [wardrobe.ts](src/contracts/wardrobe.ts) and [outfits.ts](src/contracts/outfits.ts). Map database snake_case fields to these camelCase types at the database boundary. Translate stale save revisions to the typed result and surface other failures as errors.
-- **App shell** uses [routes.ts](src/contracts/routes.ts). Redirect the entry based on the session. The five tabs are Home, Closet, Create outfit, Saved outfits, and Profile. The edit path opens the editor for a saved outfit. These paths are a contract for Task 3 to implement.
+- **App shell** uses [routes.ts](src/contracts/routes.ts). The entry redirects based on the session. The five tabs are Home, Closet, Create outfit, Saved outfits, and Profile. The edit path opens the editor for a saved outfit.
 - **Editor** uses `OutfitDocument` as serializable scene data. Selection, undo and viewport scale stay local to the editor. [Fixtures](src/contracts/fixtures.ts) include an outfit with a duplicate category, an archived garment, and local placeholder images to exercise the saved view without data services.
 - **Images** implements `RemoveBackground` with local processing. Expected failures use the typed result. Test photo decoding and removal with representative local images. The synthetic fixture art only exercises layout and image loading.
 

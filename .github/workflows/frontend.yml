@@ -25,3 +25,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://clueless.invalid
+          VITE_SUPABASE_PUBLISHABLE_KEY: ci-build-placeholder
